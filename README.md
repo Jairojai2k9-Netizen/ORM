@@ -1,5 +1,5 @@
-# Ex01 Django ORM Web Application
-## Date:
+# Ex02 Django ORM Web Application
+## Date: 15-10-2026
 
 ## AIM
 To develop a Django application to store and retrieve data from a Car Inventory Database using Object Relational Mapping(ORM).
@@ -24,10 +24,37 @@ Execute Django admin and create details for 10 books
 
 ## PROGRAM
 
+```
+Settings.py
+Import os
+
+ALLOWED_HOSTS=[‘*’]
+
+INSTALLED_APPS =[
+‘ORMAPP’
+]
+models.py
+from django.db import models
+from django.contrib import admin
+class  Car(models.Model):
+    name = models.CharField(max_length=100)
+    model = models.CharField(max_length=100)
+    year = models.IntegerField()
+    price = models.DecimalField(max_digits=10, decimal_places=2)
+class CarAdmin(admin.ModelAdmin):
+    list_display = ('name', 'model', 'year', 'price')
+admin.py
+from django.contrib import admin
+from .models import Car,CarAdmin
+
+admin.site.register(Car, CarAdmin)
+
+```
 
 
 ## OUTPUT
 
+<img width="1904" height="758" alt="image" src="https://github.com/user-attachments/assets/d5cbcc5f-0a53-406e-b09e-ac0dcd1f06fc" />
 
 
 
